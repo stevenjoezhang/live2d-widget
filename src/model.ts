@@ -52,6 +52,10 @@ interface Config {
    */
   modelId?: number;
   /**
+   * Default zero-based outfit index for the default model.
+   */
+  modelTexturesId?: number;
+  /**
    * List of tools to display.
    * @type {string[] | undefined}
    */
@@ -111,15 +115,17 @@ class ModelManager {
     } else if (!models.length) {
       throw 'Invalid initWidget argument!';
     }
-    let modelId: number = parseInt(localStorage.getItem('modelId') as string, 10);
+    const defaultModelId = config.modelId ?? 0;
+    const savedModelId = parseInt(localStorage.getItem('modelId') as string, 10);
+    const modelId = isNaN(savedModelId) ? defaultModelId : savedModelId;
     let modelTexturesId: number = parseInt(
       localStorage.getItem('modelTexturesId') as string, 10
     );
-    if (isNaN(modelId) || isNaN(modelTexturesId)) {
-      modelTexturesId = 0;
+    if (isNaN(savedModelId) || isNaN(modelTexturesId)) {
+      modelTexturesId = modelId === defaultModelId ? config.modelTexturesId ?? 0 : 0;
     }
-    if (isNaN(modelId)) {
-      modelId = config.modelId ?? 0;
+    if (!Number.isInteger(modelTexturesId) || modelTexturesId < 0) {
+      modelTexturesId = 0;
     }
     this.useCDN = useCDN;
     this.cdnPath = cdnPath || '';

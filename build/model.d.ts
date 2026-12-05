@@ -11,6 +11,7 @@ interface Config {
     cubism2Path?: string;
     cubism5Path?: string;
     modelId?: number;
+    modelTexturesId?: number;
     tools?: string[];
     drag?: boolean;
     showToggleAfterQuit?: boolean;

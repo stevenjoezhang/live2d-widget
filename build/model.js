@@ -3,7 +3,7 @@ import { loadExternalResource, randomOtherOption } from './utils.js';
 import logger from './logger.js';
 class ModelManager {
     constructor(config, models = []) {
-        var _b;
+        var _b, _c;
         this.modelList = null;
         let { apiPath, cdnPath } = config;
         const { cubism2Path, cubism5Path } = config;
@@ -23,13 +23,15 @@ class ModelManager {
         else if (!models.length) {
             throw 'Invalid initWidget argument!';
         }
-        let modelId = parseInt(localStorage.getItem('modelId'), 10);
+        const defaultModelId = (_b = config.modelId) !== null && _b !== void 0 ? _b : 0;
+        const savedModelId = parseInt(localStorage.getItem('modelId'), 10);
+        const modelId = isNaN(savedModelId) ? defaultModelId : savedModelId;
         let modelTexturesId = parseInt(localStorage.getItem('modelTexturesId'), 10);
-        if (isNaN(modelId) || isNaN(modelTexturesId)) {
-            modelTexturesId = 0;
+        if (isNaN(savedModelId) || isNaN(modelTexturesId)) {
+            modelTexturesId = modelId === defaultModelId ? (_c = config.modelTexturesId) !== null && _c !== void 0 ? _c : 0 : 0;
         }
-        if (isNaN(modelId)) {
-            modelId = (_b = config.modelId) !== null && _b !== void 0 ? _b : 0;
+        if (!Number.isInteger(modelTexturesId) || modelTexturesId < 0) {
+            modelTexturesId = 0;
         }
         this.useCDN = useCDN;
         this.cdnPath = cdnPath || '';
