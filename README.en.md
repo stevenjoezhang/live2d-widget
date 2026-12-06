@@ -82,8 +82,10 @@ git clone https://github.com/stevenjoezhang/live2d-widget.git
 npm install
 ```
 
-If you need to use Cubism 3 or newer models, please download and extract the Cubism SDK for Web separately into the `src` directory, for example, `src/CubismSdkForWeb-5-r.4`. Due to Live2D license agreements (including the Live2D Proprietary Software License Agreement and Live2D Open Software License Agreement), this project cannot include the source code of Cubism SDK for Web.  
-If you only need to use Cubism 2 models, you can skip this step. The code in this repository complies with the Redistributable Code terms of the Live2D license agreements.  
+When building from source, Cubism 5 SDK is currently required even if you only use Cubism 2 models, because the paths in `tsconfig.json` reference it at compile time. Download and extract the Cubism SDK for Web separately into the `src` directory, for example, `src/CubismSdkForWeb-5-r.4`. If you use a different SDK version or directory name, update the `@framework/*` and `@demo/*` paths in `tsconfig.json` accordingly. If you only use the prebuilt files in `dist` without recompiling, you do not need to download the SDK.
+
+Due to Live2D license agreements (including the Live2D Proprietary Software License Agreement and Live2D Open Software License Agreement), this project cannot include the source code of Cubism SDK for Web. The code in this repository complies with the Redistributable Code terms of the Live2D license agreements.
+
 Once completed, use the following command to compile and bundle the project.
 
 
