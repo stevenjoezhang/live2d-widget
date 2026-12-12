@@ -1,11 +1,11 @@
 # Live2D Widget
 
-![](https://forthebadge.com/images/badges/built-with-love.svg)
-![](https://forthebadge.com/images/badges/made-with-typescript.svg)
-![](https://forthebadge.com/images/badges/uses-css.svg)
-![](https://forthebadge.com/images/badges/contains-cat-gifs.svg)
-![](https://forthebadge.com/images/badges/powered-by-electricity.svg)
-![](https://forthebadge.com/images/badges/makes-people-smile.svg)
+![](https://cdn.jsdelivr.net/gh/andrewsbarbaro/for-the-badge@master/public/badges/built-with-love.svg)
+![](https://cdn.jsdelivr.net/gh/andrewsbarbaro/for-the-badge@master/public/badges/made-with-typescript.svg)
+![](https://cdn.jsdelivr.net/gh/andrewsbarbaro/for-the-badge@master/public/badges/uses-css.svg)
+![](https://cdn.jsdelivr.net/gh/andrewsbarbaro/for-the-badge@master/public/badges/contains-cat-gifs.svg)
+![](https://cdn.jsdelivr.net/gh/andrewsbarbaro/for-the-badge@master/public/badges/powered-by-electricity.svg)
+![](https://cdn.jsdelivr.net/gh/andrewsbarbaro/for-the-badge@master/public/badges/makes-people-smile.svg)
 
 [中文](README.md)
 
