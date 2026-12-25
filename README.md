@@ -82,8 +82,10 @@ git clone https://github.com/stevenjoezhang/live2d-widget.git
 npm install
 ```
 
-如果需要使用 Cubism 3 及更新的模型，请单独下载并解压 Cubism SDK for Web 到 `src` 目录下，例如 `src/CubismSdkForWeb-5-r.4`。受 Live2D 许可协议（包括 Live2D Proprietary Software License Agreement 和 Live2D Open Software License Agreement）限制，本项目无法包含 Cubism SDK for Web 的源码。  
-如果只需要使用 Cubism 2 版本的模型，可以跳过此步骤。本仓库使用的代码满足 Live2D 许可协议中 Redistributable Code 相关条款。  
+从源码构建时，当前即使只使用 Cubism 2 模型，也需要下载 Cubism 5 SDK，因为 `tsconfig.json` 中的路径会在编译期引用它。请单独下载并解压 Cubism SDK for Web 到 `src` 目录下，例如 `src/CubismSdkForWeb-5-r.4`。如果使用其他 SDK 版本或目录名，请同步修改 `tsconfig.json` 中的 `@framework/*` 和 `@demo/*` 路径。若只是直接使用 `dist` 中已经构建好的文件而不重新编译，则无需下载 SDK。
+
+受 Live2D 许可协议（包括 Live2D Proprietary Software License Agreement 和 Live2D Open Software License Agreement）限制，本项目无法包含 Cubism SDK for Web 的源码。本仓库使用的代码满足 Live2D 许可协议中 Redistributable Code 相关条款。
+
 完成后，使用以下命令进行编译和打包。
 
 ```bash
